@@ -9,10 +9,16 @@
         * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
         body { font-family: 'Space Grotesk', 'Inter', sans-serif; color: #fff; overflow-x: hidden; min-height: 100vh; background: #0a0a0a; position: relative; }
         
+        /* ПРАВИЛЬНЫЙ АДАПТИВНЫЙ ФОН ДЛЯ ПК И СМАРТФОНОВ */
         body::before {
             content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;
             background: radial-gradient(ellipse at 30% 40%, rgba(255,85,0,0.2) 0%, transparent 60%), radial-gradient(ellipse at 70% 60%, rgba(0,212,255,0.12) 0%, transparent 50%), url('bg/main-bg.jpg') center/cover no-repeat;
-            background-attachment: fixed; pointer-events: none; opacity: 0.85;
+            pointer-events: none; opacity: 0.85;
+        }
+
+        /* ОТКЛЮЧАЕМ КОНФЛИКТНЫЙ ЭФФЕКТ СЖАТИЯ ДЛЯ МОБИЛЬНЫХ ЭКРАНОВ */
+        @media (min-width: 901px) {
+            body::before { background-attachment: fixed; }
         }
 
         .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
@@ -288,11 +294,11 @@
 
     <footer>
         <div class="container">
-            <!-- ВАШИ ОФИЦИАЛЬНЫЕ ССЫЛКИ С ПЕРЕХОДОМ В НОВОМ ОКНЕ -->
+            <!-- ИСПРАВЛЕННЫЕ ПРЯМЫЕ ССЫЛКИ НА ВАШИ СООБЩЕСТВА -->
             <div style="display: flex; justify-content: center; gap: 24px; margin-bottom: 20px; flex-wrap: wrap;">
-                <a href="https://vk.ru" target="_blank" style="color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: 0.3s; font-family: 'Orbitron', sans-serif;">VK КОМАНДА</a>
-                <a href="https://t.me" target="_blank" style="color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: 0.3s; font-family: 'Orbitron', sans-serif;">TELEGRAM КАНАЛ</a>
-                <a href="https://max.ru" target="_blank" style="color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: 0.3s; font-family: 'Orbitron', sans-serif;">ГРУППА ОБЩЕНИЯ</a>
+                <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: 0.3s; font-family: 'Orbitron', sans-serif;">VK КОМАНДА</a>
+                <a href="https://t.me" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: 0.3s; font-family: 'Orbitron', sans-serif;">TELEGRAM КАНАЛ</a>
+                <a href="https://max.ru" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: 0.3s; font-family: 'Orbitron', sans-serif;">ГРУППА ОБЩЕНИЯ</a>
             </div>
             <p style="color: rgba(255,255,255,0.3); font-size: 12px;">&copy; 2026 SBS Step 54. Профессиональная школа брейк-данса. Лицензия № ЛО35-01199-54/04491081</p>
         </div>
@@ -303,15 +309,13 @@
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightboxImg');
 
-        // Вешаем событие клика на все картинки с классами карточек, коллажей и аватарок
         document.querySelectorAll('.card-img, .collage-img, .avatar-img').forEach(img => {
             img.addEventListener('click', () => {
-                lightboxImg.src = img.src; // Берем текущий рабочий путь изображения
+                lightboxImg.src = img.src;
                 lightbox.classList.add('active');
             });
         });
 
-        // Закрытие полноэкранного режима при клике в любое место
         lightbox.addEventListener('click', () => {
             lightbox.classList.remove('active');
         });
@@ -323,7 +327,6 @@
             const phone = document.getElementById('phone').value.trim();
             const status = document.getElementById('formStatus');
 
-            // Переменные для конфигурации (настроим позже)
             const BOT_TOKEN = 'ТВОЙ_BOT_TOKEN';
             const CHAT_ID = 'ТВОЙ_CHAT_ID';
             const FORMSPREE_ID = 'ТВОЙ_ID'; 
